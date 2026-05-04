@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>New Book</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>Add a New Book</h2>
+        <form action="/book" method="POST" class="needs-validation" novalidate>
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input type="text" class="form-control" name="title" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Author</label>
+                <input type="text" class="form-control" name="author" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Genre</label>
+                <input type="text" class="form-control" name="genre" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Published Date</label>
+                <input type="date" class="form-control" name="publishedDate" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Rating (1-5)</label>
+                <input type="number" class="form-control" name="rating" min="1" max="5" required>
+                <div class="invalid-feedback">Rating must be between 1 and 5.</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Review</label>
+                <textarea class="form-control" name="review" required></textarea>
+            </div>
+            <button class="btn btn-success">Save Book</button>
+            <a href="/books" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+    <script>
+        (function () {
+            'use strict'
+            const forms = document.querySelectorAll('.needs-validation')
+            Array.from(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+    </script>
+</body>
+</html>
